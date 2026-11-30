@@ -23,7 +23,7 @@
  * THE SOFTWARE.
  */
 
-#if defined(CONFIG_STORE_USE_SPI) || defined(CONFIG_STORE_USE_I2C) || defined(CONFIG_STORE_USE_ROM) || defined(CONFIG_STORE_USE_RAM)
+ #if defined(CONFIG_STORE_USE_SPI) || defined(CONFIG_STORE_USE_I2C) || defined(CONFIG_STORE_USE_ROM) || defined(CONFIG_STORE_USE_RAM)
 #error Configuration error
 #endif // defined(CONFIG_STORE_USE_SPI) || defined(CONFIG_STORE_USE_I2C) || defined(CONFIG_STORE_USE_ROM) || defined(CONFIG_STORE_USE_RAM)
 
@@ -34,6 +34,7 @@
 
 #include "configstoredevice.h"
 #include "configstore_debug.h"
+#include "common/utils/utils_print.h"
 
 static constexpr auto kFlashSectorSize = 4096U;
 static constexpr auto kFlashSize = (512 * kFlashSectorSize);
@@ -68,6 +69,9 @@ StoreDevice::StoreDevice() {
             perror("fflush");
         }
     }
+    
+    printf("StoreDevice: FILE total ");
+    common::print::Size(GetSize(), "\n");
 
     detected_ = true;
 
