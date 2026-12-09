@@ -55,7 +55,7 @@ namespace board {
 void RebootHandler() {
     PixelDmxMulti::Get().Blackout();
     Dmx::Get()->Blackout();
-    E131Bridge::Get()->Stop();
+    E131Node::Get()->Stop();
 }
 } // namespace board
 
